@@ -1,0 +1,132 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "SoloSafe: ID-verification gate, nickname-first onboarding, and Safe Stays listing UI",
+  "requirements": [
+    {
+      "id": "REQ-22",
+      "summary": "Add a post-sign-in blocking ID-verification submission gate with local file selection and privacy-preserving submission.",
+      "acceptanceCriteria": [
+        "After signing in, users who have not completed verification are shown a blocking verification screen/modal and cannot use Dashboard, Community, Local Guides, or other authenticated features until they submit the verification step.",
+        "The verification UI supports selecting a local file and submitting it, with clear English guidance and error states.",
+        "The backend exposes an API to record a verification submission event/state for the signed-in principal (at minimum: status + timestamp + a privacy-preserving reference).",
+        "The app does not display uploaded ID contents to other users anywhere in the UI."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/verification/VerificationGateModal.tsx",
+          "operation": "create",
+          "description": "Create a blocking onboarding modal that appears after Internet Identity sign-in when the user has not submitted ID verification; allow selecting a local image/PDF file, show clear English guidance and validation/error states, and on submit compute a non-reversible hash/opaque reference locally (do not render or persist the raw document) then call a backend capability to record submission state. Use shadcn-ui primitives already present in the app for modal/dialog, buttons, inputs, and alerts (Verify the component's usage instructions before implementing.)"
+        },
+        {
+          "path": "frontend/src/utils/fileHash.ts",
+          "operation": "create",
+          "description": "Add a small utility to compute a privacy-preserving file reference (e.g., SHA-256 hash over file bytes + metadata) fully in-browser so the raw ID file is never sent to or stored by the backend."
+        },
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add React Query hooks to (1) read the signed-in user's verification status (via existing backend capability) and (2) submit/update a verification-submitted state using an existing authenticated write capability (e.g., saving a minimal verification record within the caller profile), then invalidate dependent queries so gating updates immediately."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the new VerificationGateModal into the root layout wrapper (alongside existing onboarding modals) so it can block navigation to authenticated features until verification is submitted."
+        },
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "modify",
+          "description": "Ensure authenticated dashboard content is not usable when verification is not submitted by showing a simple blocked state that defers to the global VerificationGateModal for submission; keep user-facing copy in English."
+        },
+        {
+          "path": "frontend/src/pages/CommunityGroupsPage.tsx",
+          "operation": "modify",
+          "description": "Add verification gating for authenticated community access: if verification is not submitted/verified, show a blocking state (or disable core interactions) that instructs the user to complete verification first; do not display any uploaded ID contents."
+        },
+        {
+          "path": "frontend/src/pages/LocalGuidesPage.tsx",
+          "operation": "modify",
+          "description": "Add verification gating for authenticated guide interactions so verified submission is required before accessing authenticated-only functionality; keep public browsing behavior intact and do not display any ID document contents."
+        }
+      ]
+    },
+    {
+      "id": "REQ-24",
+      "summary": "Require a public nickname after verification submission and use it consistently for Community chat sending and display.",
+      "acceptanceCriteria": [
+        "A verified (or verification-submitted) user who has no profile/nickname is prompted to set a nickname before they can post messages in Community.",
+        "Community chat message sending uses the saved public nickname (not Principal text) as the sender display.",
+        "User-facing text for this flow is in English and clearly explains that the nickname is public and should not be a legal name."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/onboarding/NicknameSetupModal.tsx",
+          "operation": "create",
+          "description": "Create a global modal that appears after verification submission/verification when the signed-in user lacks a public nickname (display name). It should explain in English that the nickname is public and should not be a legal name, then save it via a backend capability used for the caller profile. Use shadcn-ui primitives already present in the app (Verify the component's usage instructions before implementing.)"
+        },
+        {
+          "path": "frontend/src/components/ProfileSetupModal.tsx",
+          "operation": "modify",
+          "description": "Refactor existing profile setup behavior so it no longer runs before the verification gate and so it does not conflict with the nickname-first requirement; ensure nickname capture is handled by the new NicknameSetupModal and that subsequent profile setup remains compatible with existing stored profile shape."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire NicknameSetupModal into the root layout wrapper after the VerificationGateModal so the onboarding sequence is: sign-in -> verification submission -> nickname setup -> rest of the app."
+        },
+        {
+          "path": "frontend/src/pages/CommunityGroupsPage.tsx",
+          "operation": "modify",
+          "description": "Gate message posting on having a saved public nickname: if missing, show an English callout and disable/hide MessageComposer until nickname is set; ensure the sender nickname used for composing comes from the saved profile nickname (not the Principal text)."
+        },
+        {
+          "path": "frontend/src/components/community/MessageComposer.tsx",
+          "operation": "modify",
+          "description": "Harden chat sending UX to prevent submission when senderNickname is missing/placeholder; display a clear English error/help text directing the user to set their public nickname first. Use existing shadcn-ui components where appropriate (Verify the component's usage instructions before implementing.)"
+        }
+      ]
+    },
+    {
+      "id": "REQ-27",
+      "summary": "Replace Safe Stays coming-soon placeholder with a functional Local Stays listing page backed by canister dummy data.",
+      "acceptanceCriteria": [
+        "Backend defines a stays listing type (privacy-safe fields only) and exposes a query to fetch stays.",
+        "Frontend includes a page/section that renders the stays list with a clear verified indicator where applicable.",
+        "The stays list is populated via the same demo seeding mechanism so it appears without manual entry in development/test.",
+        "User-facing text remains in English and does not claim booking/payments are supported."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/SafeStaysPage.tsx",
+          "operation": "create",
+          "description": "Create a Safe Stays (Local Stays) page that fetches stays from the backend capability and renders a non-empty listing experience (loading/empty/error states). Include English copy that explicitly states booking/payments are not supported."
+        },
+        {
+          "path": "frontend/src/components/safe-stays/LocalStayCard.tsx",
+          "operation": "create",
+          "description": "Add a reusable card component to display a stay's privacy-safe fields (location, description, hostName, contactInfo, pricePerNight) and a clear verified indicator when isVerified is true. Use shadcn-ui primitives already present in the app (Verify the component's usage instructions before implementing.)"
+        },
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Add a React Query hook to fetch Local Stays from the backend capability and return typed results suitable for SafeStaysPage."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire SafeStaysPage into the existing /safe-stays route by replacing the current coming-soon page mapping (no new routes)."
+        },
+        {
+          "path": "frontend/src/components/TopNav.tsx",
+          "operation": "modify",
+          "description": "Update navigation metadata so 'Safe Stays' no longer shows a 'Coming Soon' badge now that the listing page is functional."
+        },
+        {
+          "path": "frontend/src/pages/SafeStaysComingSoonPage.tsx",
+          "operation": "delete",
+          "description": "Remove the Safe Stays coming-soon placeholder page to prevent dead-end navigation once /safe-stays is wired to the functional listing."
+        }
+      ]
+    }
+  ]
+}

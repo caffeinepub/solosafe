@@ -1,0 +1,146 @@
+{
+  "kind": "build_request",
+  "title": "Add ID-verification gate, nickname-first onboarding, and seed dummy guides/stays/chat data",
+  "projectName": "SoloSafe",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-22",
+      "text": "Add an onboarding gate after Internet Identity sign-in that requires the user to upload a government ID proof file (any common image/PDF type) and submit it before they can access authenticated features or create/continue their public profile.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "on logging or singing in make  a system where the person has to upload any kind of govt id proof for verification"
+        ]
+      },
+      "acceptanceCriteria": [
+        "After signing in, users who have not completed verification are shown a blocking verification screen/modal and cannot use Dashboard, Community, Local Guides, or other authenticated features until they submit the verification step.",
+        "The verification UI supports selecting a local file and submitting it, with clear English guidance and error states.",
+        "The backend exposes an API to record a verification submission event/state for the signed-in principal (at minimum: status + timestamp + a privacy-preserving reference).",
+        "The app does not display uploaded ID contents to other users anywhere in the UI."
+      ]
+    },
+    {
+      "id": "REQ-23",
+      "text": "Implement privacy-preserving ID verification storage: do not store raw government ID files in the backend; instead store only a minimal verification record/claims (e.g., submission timestamp, verification status, and a non-reversible hash or opaque reference) and reflect this status in the authenticated UX.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "make  a system where the person has to upload any kind of govt id proof for verification"
+        ]
+      },
+      "acceptanceCriteria": [
+        "No raw ID document bytes/base64 strings are persisted in stable state.",
+        "Backend provides a query method for the caller to read their own verification status used by the frontend gating logic.",
+        "Verification status is represented in a way that can later support an admin/manual approval step, even if the MVP simply marks status as 'Submitted' or 'Verified'."
+      ]
+    },
+    {
+      "id": "REQ-24",
+      "text": "Update the onboarding/profile flow so that after verification submission the user must set a public nickname (display name) that will be used as their chat nickname and public-facing handle, and use that nickname consistently throughout the Community chat UI.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "after that the user has a set a nickname of her own so that ppl can cell her by that"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A verified (or verification-submitted) user who has no profile/nickname is prompted to set a nickname before they can post messages in Community.",
+        "Community chat message sending uses the saved public nickname (not Principal text) as the sender display.",
+        "User-facing text for this flow is in English and clearly explains that the nickname is public and should not be a legal name."
+      ]
+    },
+    {
+      "id": "REQ-25",
+      "text": "Fix and harden backend community chat storage and retrieval so messages are stored and fetched by group (not by caller), and the UI can show a stable, chronological message feed when polling.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "add some dummy data ... in the chat section and automate that by adding the backend if posible"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Messages are persisted in stable state keyed by groupId (or equivalent) so all members of a group see the same feed.",
+        "getMessages(groupId, limit) returns up to the latest 'limit' messages for that group in correct chronological order (oldest->newest or newest->oldest, but consistent and reflected in the UI).",
+        "addMessage stores the message for the specified group and the author nickname provided by the frontend, and enforces that the caller is a member of that group."
+      ]
+    },
+    {
+      "id": "REQ-26",
+      "text": "Add automated backend seeding for demo/dummy data: seed multiple verified local guides, multiple community groups, and a small set of group messages so the Local Guides page and Community chat are non-empty in a fresh deployment.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "add some dummy data in the verified guids ... and in the chat section and automate that by adding the backend if posible"
+        ]
+      },
+      "acceptanceCriteria": [
+        "There is a backend method to initialize/seed demo data that is safe to run multiple times (idempotent or checks before inserting duplicates).",
+        "After seeding, the Verified Local Guides page shows multiple guide cards (not just one).",
+        "After seeding, Community Groups lists multiple groups, and selecting a seeded group shows seeded messages in the feed."
+      ]
+    },
+    {
+      "id": "REQ-27",
+      "text": "Implement a functional 'Local Stays' (Safe Stays) listing experience with dummy data backed by the canister so the app has a non-empty Local Stays section instead of only a coming-soon placeholder.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "add some dummy data in the verified guids and the local stays as well"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend defines a stays listing type (privacy-safe fields only) and exposes a query to fetch stays.",
+        "Frontend includes a page/section that renders the stays list with a clear verified indicator where applicable.",
+        "The stays list is populated via the same demo seeding mechanism so it appears without manual entry in development/test.",
+        "User-facing text remains in English and does not claim booking/payments are supported."
+      ]
+    }
+  ],
+  "constraints": [
+    "Respect the single-actor Motoko backend architecture; keep all backend logic in backend/main.mo.",
+    "Do not store raw government ID documents (images/PDFs) in stable state or expose them to other users; store only minimal, privacy-preserving verification status/claims.",
+    "Do not edit frontend immutable paths (frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui). Compose new UI using existing components instead.",
+    "No third-party authentication providers beyond Internet Identity.",
+    "No real-time messaging/WebSockets; chat remains polling-based.",
+    "If new stable state is introduced (e.g., stays storage or revised message storage), provide a conditional migration in backend/migration.mo."
+  ],
+  "nonGoals": [
+    "Performing real government ID validation/OCR/face match or integrating with external KYC providers.",
+    "Making government IDs publicly visible or shareable within the app.",
+    "Adding payments, bookings, reviews, or external partner integrations for stays.",
+    "Implementing real-time chat or push notifications."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

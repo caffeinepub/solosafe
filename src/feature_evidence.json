@@ -1,0 +1,77 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-add-an-onboarding-gate-after-internet-identity-sign-in-that-requires-the-user-to-upload-a-government-id-proof-file-any-common-image-pdf-type-and-submit-it-before-they-can-access-authenticated-features-or-create-continue-their-public-profile",
+      "featureTitle": "Add an onboarding gate after Internet Identity sign-in that requires the user to upload a government ID proof file (any common image/PDF type) and submit it before they can access authenticated features or create/continue their public profile.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/verification/VerificationGateModal.tsx",
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/pages/CommunityGroupsPage.tsx",
+        "frontend/src/pages/DashboardPage.tsx",
+        "frontend/src/pages/LocalGuidesPage.tsx",
+        "frontend/src/utils/fileHash.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-22"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-onboarding-profile-flow-so-that-after-verification-submission-the-user-must-set-a-public-nickname-display-name-that-will-be-used-as-their-chat-nickname-and-public-facing-handle-and-use-that-nickname-consistently-throughout-the-community-chat-ui",
+      "featureTitle": "Update the onboarding/profile flow so that after verification submission the user must set a public nickname (display name) that will be used as their chat nickname and public-facing handle, and use that nickname consistently throughout the Community chat UI.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/ProfileSetupModal.tsx",
+        "frontend/src/components/community/MessageComposer.tsx",
+        "frontend/src/components/onboarding/NicknameSetupModal.tsx",
+        "frontend/src/pages/CommunityGroupsPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-24"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-functional-local-stays-safe-stays-listing-experience-with-dummy-data-backed-by-the-canister-so-the-app-has-a-non-empty-local-stays-section-instead-of-only-a-coming-soon-placeholder",
+      "featureTitle": "Implement a functional 'Local Stays' (Safe Stays) listing experience with dummy data backed by the canister so the app has a non-empty Local Stays section instead of only a coming-soon placeholder.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/TopNav.tsx",
+        "frontend/src/components/safe-stays/LocalStayCard.tsx",
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/pages/SafeStaysComingSoonPage.tsx",
+        "frontend/src/pages/SafeStaysPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-27"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

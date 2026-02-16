@@ -1,0 +1,349 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 9,
+  "summary": "Website MVP for SoloSafe expanded toward a women-only solo travel safety/community platform emphasizing trust-building and privacy-first design (verification without exposure, minimal data retention, and radical transparency), alongside safety features, including verified women-run stays, verified local guides/drivers, and private nickname-based community chat/groups.",
+  "architectural_notes": [
+    "Initial product requested as a website (despite MVP concept being a mobile app); prioritize web-first implementation.",
+    "Privacy-first scope update: verification should confirm real humans without exposing identity or movements; prefer third-party KYC and store only minimal verification tokens/claims (no government IDs).",
+    "Default data minimization: travel plans and precise location are private by default; sensitive shares should be 1:1, time-limited, and auto-deleted (24–48h).",
+    "Separation-of-concerns: implement a dual-layer model separating private identity/verification from public travel profile; avoid any public linkage between the two.",
+    "Operational trust requirements: plan for moderation workflow, enforcement visibility, audit logs, and role-based permissions; aim for zero staff access to raw sensitive user data.",
+    "For service-provider discovery (stays/guides/drivers), require verification status and display only privacy-safe provider fields publicly; do not expose underlying IDs/documents.",
+    "User requested government ID upload-based verification during login/onboarding (scope change that conflicts with prior privacy-first goal of not storing government IDs; requires decision on storage/handling/retention).",
+    "Add backend-driven dummy data seeding mechanism for guides, stays, and community chat/groups to auto-populate initial content."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-a-coherent-distinct-visual-theme-for-a-solo-traveler-safety-product-and-apply-it-consistently-across-the-website-color-palette-typography-spacing-component-styling-and-page-layout-avoid-blue-purple-as-primary-brand-colors",
+      "title": "Create a coherent, distinct visual theme for a solo-traveler safety product and apply it consistently across the website (color palette, typography, spacing, component styling, and page layout). Avoid blue/purple as primary brand colors.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-internet-identity-sign-in-out-and-show-an-authenticated-vs-unauthenticated-experience-public-marketing-content-when-signed-out-safety-features-gated-behind-sign-in",
+      "title": "Implement Internet Identity sign-in/out and show an authenticated vs. unauthenticated experience (public marketing content when signed out; safety features gated behind sign-in).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-real-time-location-tracking-for-the-website-mvp-using-browser-geolocation-allow-a-signed-in-user-to-start-stop-sharing-periodically-send-coordinates-to-the-backend-and-show-the-user-their-current-last-reported-coordinates-and-update-time",
+      "title": "Implement \"Real-time location tracking\" for the website MVP using browser geolocation: allow a signed-in user to start/stop sharing, periodically send coordinates to the backend, and show the user their current/last reported coordinates and update time.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-share-my-location-viewer-page-accessible-by-a-share-link-token-that-displays-the-last-known-coordinates-and-timestamp-for-that-sharing-session-and-provides-a-one-click-external-link-to-open-the-coordinates-in-openstreetmap-do-not-embed-third-party-map-sdks",
+      "title": "Implement a \"Share my location\" viewer page accessible by a share link/token that displays the last-known coordinates and timestamp for that sharing session, and provides a one-click external link to open the coordinates in OpenStreetMap (do not embed third-party map SDKs).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-emergency-assistance-sos-mvp-provide-a-prominent-sos-button-for-signed-in-users-that-creates-an-sos-event-in-the-backend-and-then-shows-a-clear-on-screen-emergency-checklist-what-happened-what-to-do-next-and-the-current-sos-status",
+      "title": "Implement \"Emergency assistance\" (SOS) MVP: provide a prominent SOS button for signed-in users that creates an SOS event in the backend and then shows a clear on-screen emergency checklist (what happened, what to do next, and the current SOS status).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-safety-tips-section-page-english-content-providing-practical-guidance-for-solo-travelers-general-non-medical-non-legal-and-include-a-lightweight-disclaimer-that-the-platform-is-not-a-substitute-for-emergency-services",
+      "title": "Add a \"Safety Tips\" section/page (English content) providing practical guidance for solo travelers (general, non-medical, non-legal), and include a lightweight disclaimer that the platform is not a substitute for emergency services.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-placeholders-for-post-mvp-features-as-clearly-labeled-coming-soon-sections-pages-safe-accommodation-recommendations-and-trusted-local-guides-without-implementing-booking-reviews-payments-or-external-partner-integrations",
+      "title": "Add placeholders for post-MVP features as clearly labeled \"Coming soon\" sections/pages: safe accommodation recommendations and trusted local guides, without implementing booking, reviews, payments, or external partner integrations.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-include-required-static-brand-marketing-images-and-wire-them-into-the-ui-from-frontend-public-assets-generated-do-not-serve-generated-images-through-the-backend",
+      "title": "Generate and include required static brand/marketing images and wire them into the UI from frontend/public/assets/generated (do not serve generated images through the backend).",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-dedicated-public-facing-trust-privacy-area-that-explains-in-english-the-platform-s-privacy-first-approach-trust-without-exposure-verification-goals-are-you-real-not-where-are-you-staying-default-private-travel-plans-and-an-explicit-commitment-to-not-storing-government-ids-or-showing-real-names-addresses-by-default",
+      "title": "Add a dedicated public-facing \"Trust & Privacy\" area that explains (in English) the platform’s privacy-first approach: trust without exposure, verification goals (\"Are you real?\" not \"Where are you staying?\"), default-private travel plans, and an explicit commitment to not storing government IDs or showing real names/addresses by default.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-onboarding-profile-ui-to-collect-and-display-only-the-new-public-travel-profile-fields-display-name-username-approximate-age-range-interests-general-location-city-country-and-remove-avoid-collecting-fields-that-increase-exposure-risk-e-g-full-legal-name-phone-number-vehicle-plate-number-in-the-public-profile-setup-experience",
+      "title": "Update onboarding/profile UI to collect and display only the new public travel profile fields (display name/username, approximate age range, interests, general location city/country) and remove/avoid collecting fields that increase exposure risk (e.g., full legal name, phone number, vehicle plate number) in the public profile setup experience.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-and-surface-clear-privacy-defaults-for-location-travel-sharing-across-the-ui-default-private-no-hotel-names-exact-dates-live-location-shown-publicly-any-sharing-should-be-explicit-time-bounded-and-described-as-temporary-ephemeral-with-auto-expiration-messaging-24-48-hours",
+      "title": "Implement and surface clear privacy defaults for location/travel sharing across the UI: default = private, no hotel names/exact dates/live location shown publicly; any sharing should be explicit, time-bounded, and described as temporary/ephemeral with auto-expiration messaging (24–48 hours).",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-clearly-labeled-coming-soon-sections-pages-that-communicate-the-trust-building-roadmap-without-implementing-external-integrations-community-reputation-post-trip-reviews-verified-trip-history-endorsements-vouching-destination-based-groups-structured-meetups-and-moderation-transparency-reporting-24-48-hour-target-device-id-linked-bans-concept-transparency-reports",
+      "title": "Add clearly labeled \"Coming soon\" sections/pages that communicate the trust-building roadmap without implementing external integrations: community reputation (post-trip reviews, verified trip history), endorsements/vouching, destination-based groups/structured meetups, and moderation/transparency reporting (24–48 hour target, device/ID-linked bans concept, transparency reports).",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-public-data-retention-disclosure-page-that-explains-what-data-is-collected-what-is-not-stored-retention-expiry-expectations-including-ephemeral-sharing-and-internal-access-protections-e-g-principle-of-least-privilege-auditability-in-user-friendly-english",
+      "title": "Add a public \"Data & Retention\" disclosure page that explains what data is collected, what is not stored, retention/expiry expectations (including ephemeral sharing), and internal access protections (e.g., principle of least privilege, auditability) in user-friendly English.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-current-local-guides-coming-soon-experience-with-a-functional-local-guides-page-that-lists-local-guides-and-clearly-indicates-which-guides-are-verified-without-exposing-any-government-ids-or-sensitive-personal-details",
+      "title": "Replace the current “Local Guides” coming-soon experience with a functional Local Guides page that lists local guides and clearly indicates which guides are verified, without exposing any government IDs or sensitive personal details.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-community-section-that-lets-signed-in-users-join-groups-and-exchange-messages-using-only-their-website-nickname-public-profile-username-display-name-with-explicit-ui-messaging-that-ids-are-not-shared-and-users-should-not-post-sensitive-personal-info",
+      "title": "Add a Community section that lets signed-in users join groups and exchange messages using only their website nickname (public profile username/display name), with explicit UI messaging that IDs are not shared and users should not post sensitive personal info.",
+      "reqIds": [
+        "REQ-19"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-routing-and-navigation-to-include-the-new-community-groups-area-and-update-the-local-guides-route-to-point-to-the-implemented-local-guides-page-while-keeping-all-user-facing-text-in-english",
+      "title": "Update routing and navigation to include the new Community/Groups area and update the Local Guides route to point to the implemented Local Guides page while keeping all user-facing text in English.",
+      "reqIds": [
+        "REQ-21"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-an-onboarding-gate-after-internet-identity-sign-in-that-requires-the-user-to-upload-a-government-id-proof-file-any-common-image-pdf-type-and-submit-it-before-they-can-access-authenticated-features-or-create-continue-their-public-profile",
+      "title": "Add an onboarding gate after Internet Identity sign-in that requires the user to upload a government ID proof file (any common image/PDF type) and submit it before they can access authenticated features or create/continue their public profile.",
+      "reqIds": [
+        "REQ-22"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-onboarding-profile-flow-so-that-after-verification-submission-the-user-must-set-a-public-nickname-display-name-that-will-be-used-as-their-chat-nickname-and-public-facing-handle-and-use-that-nickname-consistently-throughout-the-community-chat-ui",
+      "title": "Update the onboarding/profile flow so that after verification submission the user must set a public nickname (display name) that will be used as their chat nickname and public-facing handle, and use that nickname consistently throughout the Community chat UI.",
+      "reqIds": [
+        "REQ-24"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-functional-local-stays-safe-stays-listing-experience-with-dummy-data-backed-by-the-canister-so-the-app-has-a-non-empty-local-stays-section-instead-of-only-a-coming-soon-placeholder",
+      "title": "Implement a functional 'Local Stays' (Safe Stays) listing experience with dummy data backed by the canister so the app has a non-empty Local Stays section instead of only a coming-soon placeholder.",
+      "reqIds": [
+        "REQ-27"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a website for a solo traveler safety platform (MVP) based on the provided problem statement and feature list",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Real-time location sharing/tracking feature for users (MVP core)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Emergency assistance/SOS feature (one-tap alert) with guidance on what happens after triggering (MVP core)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Safe accommodation recommendations section (post-MVP/phase 2)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Trusted local guides discovery/recommendations section (post-MVP/phase 2)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Safety tips and situational guidance content section (post-MVP/phase 2)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Add backend data models and API methods to support: (1) user profile basics, (2) location updates over time, (3) an active location-sharing session that can be viewed by others via a share token/link, and (4) SOS events (including status and timestamps). Persist all data in the single Motoko actor.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Add privacy-first trust and verification approach: third-party KYC, store only verified token/claims (e.g., age/gender optional/uniqueness hash), avoid storing government IDs, and clearly communicate verification goals (\"real person\" without exposing movements).",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Implement a dual-layer identity model and UX: private identity layer (verification artifacts never exposed) separated from a public travel profile (username, age range, interests, general location only) with no direct public linkage.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Add privacy controls and ephemeral sharing: default private travel plans/location, allow 1:1 temporary sharing, auto-expire/delete sensitive shared data after 24–48 hours, and make it non-searchable after expiry.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-13",
+      "summary": "Add trust/community mechanisms: reputation system (post-trip reviews, verified trip history), endorsements/vouching, and small verified travel circles.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-14",
+      "summary": "Add moderation and enforcement framework: reporting with 24–48h resolution target, AI + human moderation concept, device/ID-linked bans, transparency reports, and visible enforcement messaging on the site.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Add internal data protection and transparency commitments: zero employee access to raw sensitive data, role-based access controls, full audit logs, and a clear public data-retention/collection disclosure page.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-17",
+      "summary": "Refactor the backend user data model to separate a private identity/verification layer from a public travel profile layer, so the public profile contains only minimal, non-sensitive fields (e.g., display name/username, approximate age range, interests, general location as city/country) and does not publicly link to any private verification artifacts.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-18",
+      "summary": "Add backend support for storing privacy-preserving verification results as claims (e.g., age confirmation, optional gender confirmation, uniqueness hash, provider, and verification timestamp) and ensure the platform stores only these claims (or a verified token) rather than any underlying identity document data.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-19",
+      "summary": "Safe Stays: show only women-run guesthouses/hotels (dummy listings, Airbnb-style cards) instead of generic accommodations",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-20",
+      "summary": "Night arrival flow: if a verified-woman user arrives at night, show a list of verified drivers to choose from (driver details must be verified)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-21",
+      "summary": "Trusted Local Guides section where guides are verified (privacy-preserving verification; no ID exposure to users)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-22",
+      "summary": "Add community chat/groups where travelers can join and interact using privacy-preserving nicknames (no ID sharing)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-24",
+      "summary": "Add backend support for a “Local Guide” directory with a privacy-preserving verification marker so the frontend can fetch and render verified guides.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-26",
+      "summary": "Add backend support for community groups and group messages suitable for a lightweight chat feed (non-real-time), ensuring message authorship is represented by nickname and does not require ID sharing.",
+      "reqIds": [
+        "REQ-20"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-27",
+      "summary": "Change onboarding/auth flow to require users to upload a government ID document for verification before using the app/site, then require setting a public nickname for how others address them",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-28",
+      "summary": "Seed and display dummy/sample data for verified local guides, local stays, and chat/groups (including automated backend seeding if possible)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-30",
+      "summary": "Implement privacy-preserving ID verification storage: do not store raw government ID files in the backend; instead store only a minimal verification record/claims (e.g., submission timestamp, verification status, and a non-reversible hash or opaque reference) and reflect this status in the authenticated UX.",
+      "reqIds": [
+        "REQ-23"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-32",
+      "summary": "Fix and harden backend community chat storage and retrieval so messages are stored and fetched by group (not by caller), and the UI can show a stable, chronological message feed when polling.",
+      "reqIds": [
+        "REQ-25"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-33",
+      "summary": "Add automated backend seeding for demo/dummy data: seed multiple verified local guides, multiple community groups, and a small set of group messages so the Local Guides page and Community chat are non-empty in a fresh deployment.",
+      "reqIds": [
+        "REQ-26"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "SoloSafe",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
